@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanh Nguyen — Data & Business Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --cream: #f0ede6;
+  --cream2: #e8e4dc;
+  --ink: #111010;
+  --ink2: #3a3835;
+  --ink3: #7a7772;
+  --ink4: #b0ada7;
+  --line: rgba(17,16,16,0.1);
+  --fc: 'Cormorant Garamond', Georgia, serif;
+  --fb: 'Outfit', sans-serif;
+  --fm: 'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--fb);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 52px;
+  background: var(--cream);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.line { border-color: var(--line); }
+.nav-name {
+  font-family: var(--fc); font-weight: 400; font-size: 1rem;
+  color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
+}
+.nav-right { display: flex; align-items: center; gap: 2.5rem; }
+.nav-right a {
+  font-family: var(--fm); font-size: 10px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-right a:hover { color: var(--ink); }
+.nav-hire {
+  font-family: var(--fm); font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--cream) !important;
+  background: var(--ink); padding: 6px 16px; border-radius: 2px;
+}
+.nav-hire:hover { background: var(--ink2); opacity: 1; color: var(--cream) !important; }
+
+/* ─── INTRO ─── */
+.intro {
+  padding: 130px 2.5rem 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.intro-left {}
+.intro-tag {
+  font-family: var(--fm); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink3);
+  display: flex; align-items: center; gap: 8px; margin-bottom: 1.8rem;
+}
+.intro-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--ink3); }
+.intro-headline {
+  font-family: var(--fc); font-size: clamp(3.2rem, 6vw, 6rem);
+  font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.intro-headline em { font-style: italic; font-weight: 300; }
+.intro-right {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-left: 4rem;
+}
+.intro-bio {
+  font-size: 14px; color: var(--ink2); line-height: 1.8;
+  max-width: 380px; margin-bottom: 2rem;
+}
+.intro-bio strong { font-weight: 500; color: var(--ink); }
+.intro-meta {
+  display: flex; gap: 3rem;
+}
+.im-block {}
+.im-label { font-family: var(--fm); font-size: 10px; color: var(--ink4); letter-spacing: 0.1em; text-transform: uppercase; }
+.im-value { font-size: 13px; color: var(--ink2); margin-top: 4px; }
+
+/* ─── SECTION LABEL ─── */
+.sec-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.sec-bar-left { display: flex; align-items: center; gap: 1rem; }
+.sec-bar-num { font-family: var(--fm); font-size: 10px; color: var(--ink4); }
+.sec-bar-title { font-family: var(--fm); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); }
+.sec-bar-count { font-family: var(--fm); font-size: 10px; color: var(--ink4); }
+
+/* ─── PROJECTS ─── */
+.projects {}
+
+/* each project row */
+.proj {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.proj.on { opacity: 1; transform: none; }
+
+/* Layout A: visual left (60%), meta right (40%) */
+.proj-a { grid-template-columns: 60fr 40fr; }
+/* Layout B: visual right (55%), meta left (45%) */
+.proj-b { grid-template-columns: 45fr 55fr; }
+/* Layout C: full-width visual, meta below */
+.proj-c { grid-template-columns: 1fr; }
+
+.proj-visual {
+  position: relative; overflow: hidden;
+  min-height: 400px;
+  cursor: pointer;
+}
+.proj-visual-inner {
+  position: absolute; inset: 0;
+  transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.proj:hover .proj-visual-inner { transform: scale(1.03); }
+
+/* Project: Attrition Dashboard */
+.vis-attrition {
+  background: #0f0e1a;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+}
+.vis-attrition-inner { width: 100%; max-width: 400px; }
+.chart-title { font-family: var(--fm); font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.bar-chart { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: flex; align-items: center; gap: 10px; }
+.bar-label { font-family: var(--fm); font-size: 9px; color: rgba(255,255,255,0.4); width: 70px; text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 20px; background: rgba(255,255,255,0.04); border-radius: 2px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 2px; position: relative; }
+.bar-fill::after { content: attr(data-val); position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-family: var(--fm); font-size: 8px; color: rgba(0,0,0,0.6); }
+.kpi-row { display: flex; gap: 1rem; margin-top: 2rem; }
+.kpi-box { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 0.8rem; border-radius: 3px; }
+.kpi-num { font-family: var(--fc); font-size: 1.8rem; font-weight: 300; color: white; line-height: 1; }
+.kpi-lab { font-family: var(--fm); font-size: 8px; color: rgba(255,255,255,0.3); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Project: Stocks Dashboard */
+.vis-stocks {
+  background: #0a1a0f;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+}
+.vis-stocks-inner { width: 100%; max-width: 440px; }
+.chart-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+.chart-name { font-family: var(--fc); font-size: 1.8rem; font-weight: 300; color: #e8ffe0; }
+.chart-sub { font-family: var(--fm); font-size: 9px; color: rgba(200,255,150,0.4); text-align: right; line-height: 1.6; }
+.line-chart { position: relative; height: 160px; }
+.lc-svg { width: 100%; height: 100%; }
+.sector-tabs { display: flex; gap: 6px; margin-top: 1.5rem; flex-wrap: wrap; }
+.sector-tab { font-family: var(--fm); font-size: 8px; padding: 4px 10px; border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Project: Hackathon */
+.vis-hackathon {
+  background: #1a0f05;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+  position: relative; overflow: hidden;
+}
+.vis-hack-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 60%, rgba(255,120,40,0.25) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(255,200,40,0.15) 0%, transparent 50%); }
+.vis-hack-inner { position: relative; z-index: 1; text-align: center; }
+.hack-big { font-family: var(--fc); font-size: clamp(3rem,8vw,7rem); font-weight: 300; font-style: italic; color: rgba(255,220,160,0.9); line-height: 0.9; }
+.hack-sub { font-family: var(--fm); font-size: 10px; color: rgba(255,180,80,0.5); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 1rem; }
+.hack-stats { display: flex; gap: 2rem; justify-content: center; margin-top: 2rem; }
+.hack-stat { text-align: center; }
+.hack-stat-n { font-family: var(--fc); font-size: 1.8rem; font-weight: 300; color: rgba(255,200,100,0.8); }
+.hack-stat-l { font-family: var(--fm); font-size: 8px; color: rgba(255,180,80,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Project: JAMX */
+.vis-jamx {
+  background: #0a0a1f;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+}
+.vis-jamx-inner { width: 100%; max-width: 380px; }
+.sys-diagram { display: flex; flex-direction: column; gap: 0; }
+.sys-row { display: flex; align-items: center; justify-content: center; gap: 0; }
+.sys-node { padding: 0.5rem 1rem; border: 1px solid rgba(120,100,255,0.3); border-radius: 3px; font-family: var(--fm); font-size: 9px; color: rgba(180,160,255,0.7); text-transform: uppercase; letter-spacing: 0.08em; text-align: center; position: relative; }
+.sys-node.active { border-color: rgba(120,100,255,0.7); color: rgba(200,190,255,0.9); background: rgba(120,100,255,0.1); }
+.sys-arrow { width: 30px; text-align: center; color: rgba(120,100,255,0.3); font-size: 10px; }
+.sys-arrow-v { height: 20px; width: 1px; background: rgba(120,100,255,0.2); margin: 0 auto; }
+.jamx-title { font-family: var(--fc); font-size: 2.5rem; font-weight: 300; font-style: italic; color: rgba(160,150,255,0.6); text-align: center; margin-bottom: 2rem; letter-spacing: 0.05em; }
+
+/* Project: Prompcorp */
+.vis-prompcorp {
+  background: #1a1410;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+}
+.vis-promp-inner { width: 100%; max-width: 420px; }
+.process-flow { display: flex; flex-direction: column; gap: 0; }
+.pf-step { display: flex; gap: 1rem; align-items: flex-start; position: relative; padding-bottom: 1.5rem; }
+.pf-step:last-child { padding-bottom: 0; }
+.pf-step::after { content: ''; position: absolute; left: 15px; top: 30px; bottom: 0; width: 1px; background: rgba(255,180,100,0.15); }
+.pf-step:last-child::after { display: none; }
+.pf-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,180,100,0.3); display: flex; align-items: center; justify-content: center; font-family: var(--fm); font-size: 9px; color: rgba(255,180,100,0.5); flex-shrink: 0; }
+.pf-dot.hi { border-color: rgba(255,180,100,0.7); color: rgba(255,200,120,0.9); background: rgba(255,180,100,0.1); }
+.pf-text { }
+.pf-title { font-family: var(--fm); font-size: 9px; color: rgba(255,200,150,0.6); text-transform: uppercase; letter-spacing: 0.1em; }
+.pf-desc { font-size: 11px; color: rgba(255,180,100,0.35); margin-top: 2px; line-height: 1.4; }
+.promp-headline { font-family: var(--fc); font-size: 1.8rem; font-weight: 300; font-style: italic; color: rgba(255,200,140,0.5); margin-bottom: 2rem; }
+
+/* Project: FiinGroup */
+.vis-fiingroup {
+  background: #050d18;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem;
+}
+.vis-fiin-inner { width: 100%; max-width: 420px; }
+.data-table { width: 100%; }
+.dt-header { display: flex; border-bottom: 1px solid rgba(100,160,255,0.15); padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
+.dt-col { flex: 1; font-family: var(--fm); font-size: 8px; color: rgba(100,160,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+.dt-row { display: flex; padding: 5px 0; border-bottom: 1px solid rgba(100,160,255,0.05); }
+.dt-cell { flex: 1; font-family: var(--fm); font-size: 9px; color: rgba(150,190,255,0.5); }
+.dt-cell.pos { color: rgba(80,220,150,0.7); }
+.dt-cell.neg { color: rgba(255,100,80,0.6); }
+.fiin-headline { font-family: var(--fc); font-size: 1.8rem; font-weight: 300; font-style: italic; color: rgba(100,160,255,0.5); margin-bottom: 2rem; }
+.data-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 1.5rem; font-family: var(--fm); font-size: 9px; color: rgba(80,220,150,0.5); }
+.data-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(80,220,150,0.5); }
+
+/* Project meta panel */
+.proj-meta {
+  padding: 2.5rem 3rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-left: 1px solid var(--line);
+}
+.proj-meta.no-border { border-left: none; border-top: 1px solid var(--line); }
+.proj-index { font-family: var(--fm); font-size: 10px; color: var(--ink4); }
+.proj-type-tag {
+  font-family: var(--fm); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink3); display: inline-block; margin-top: 1rem;
+}
+.proj-title-big {
+  font-family: var(--fc); font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 400; line-height: 1.15; color: var(--ink);
+  margin-top: 0.6rem;
+}
+.proj-desc-text {
+  font-size: 13px; color: var(--ink3); line-height: 1.75;
+  margin-top: 1.2rem; max-width: 400px;
+}
+.proj-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.5rem; }
+.proj-pill {
+  font-family: var(--fm); font-size: 9px; letter-spacing: 0.06em;
+  color: var(--ink3); border: 1px solid var(--line); padding: 4px 10px; border-radius: 2px;
+}
+.proj-link-row { margin-top: auto; padding-top: 1.5rem; display: flex; gap: 1rem; align-items: center; }
+.proj-link {
+  font-family: var(--fm); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 6px;
+  border-bottom: 1px solid var(--ink); padding-bottom: 1px;
+  transition: opacity 0.2s;
+}
+.proj-link:hover { opacity: 0.5; }
+.proj-highlights { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 8px; }
+.proj-hl { font-size: 12px; color: var(--ink3); display: flex; gap: 8px; }
+.proj-hl::before { content: '—'; color: var(--ink4); flex-shrink: 0; }
+
+/* Full-width project */
+.proj-c .proj-visual { min-height: 500px; }
+.proj-c .proj-meta { border-left: none; border-top: 1px solid var(--line); padding: 2rem 2.5rem; flex-direction: row; align-items: center; gap: 3rem; }
+.proj-c .proj-meta-left { flex: 1; }
+.proj-c .proj-meta-right { flex: 1; }
+
+/* ─── EXPERIENCE ─── */
+#experience { border-top: 1px solid var(--line); }
+.exp-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s;
+}
+.exp-grid.on { opacity: 1; transform: none; }
+.exp-period {
+  padding: 2rem 2.5rem;
+  font-family: var(--fm); font-size: 10px; color: var(--ink4);
+  border-right: 1px solid var(--line);
+  display: flex; align-items: flex-start;
+}
+.exp-role-col {
+  padding: 2rem 2.5rem;
+  border-right: 1px solid var(--line);
+}
+.exp-role { font-family: var(--fc); font-size: 1.1rem; font-weight: 400; color: var(--ink); line-height: 1.2; }
+.exp-company { font-size: 12px; color: var(--ink3); margin-top: 4px; }
+.exp-loc { font-family: var(--fm); font-size: 9px; color: var(--ink4); margin-top: 4px; }
+.exp-bullets-col { padding: 2rem 2.5rem; }
+.exp-bullet { font-size: 12px; color: var(--ink3); line-height: 1.65; display: flex; gap: 8px; margin-bottom: 6px; }
+.exp-bullet::before { content: '↳'; color: var(--ink4); flex-shrink: 0; font-size: 10px; margin-top: 2px; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.8rem; }
+.exp-tag { font-family: var(--fm); font-size: 9px; color: var(--ink4); border: 1px solid var(--line); padding: 3px 8px; }
+
+/* ─── ABOUT / SKILLS ─── */
+#about {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(16px); transition: opacity .6s .1s, transform .6s .1s;
+}
+#about.on { opacity: 1; transform: none; }
+.about-col { padding: 3rem 2.5rem; border-right: 1px solid var(--line); }
+.about-col:last-child { border-right: none; }
+.about-col-label { font-family: var(--fm); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink4); margin-bottom: 1.5rem; }
+.about-body { font-size: 13px; color: var(--ink2); line-height: 1.8; }
+.about-body p + p { margin-top: 0.8rem; }
+.edu-entry { margin-bottom: 1.5rem; }
+.edu-school { font-family: var(--fc); font-size: 1rem; font-weight: 400; color: var(--ink); }
+.edu-deg { font-size: 12px; color: var(--ink3); margin-top: 3px; }
+.edu-info { font-family: var(--fm); font-size: 9px; color: var(--ink4); margin-top: 4px; }
+.skill-group { margin-bottom: 1.5rem; }
+.skill-group-name { font-family: var(--fm); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink4); margin-bottom: 0.5rem; }
+.skill-list { font-size: 12px; color: var(--ink2); line-height: 1.8; }
+
+/* ─── CONTACT ─── */
+#contact {
+  padding: 6rem 2.5rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  border-bottom: 1px solid var(--line);
+  opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s;
+}
+#contact.on { opacity: 1; transform: none; }
+.contact-left {}
+.contact-headline {
+  font-family: var(--fc); font-size: clamp(3rem, 7vw, 6rem); font-weight: 300;
+  line-height: 1; color: var(--ink);
+}
+.contact-headline em { font-style: italic; }
+.contact-note { font-size: 13px; color: var(--ink3); margin-top: 1.5rem; max-width: 360px; line-height: 1.75; }
+.contact-right { display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.contact-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none; color: var(--ink);
+  transition: padding-left 0.2s;
+}
+.contact-row:first-child { border-top: 1px solid var(--line); }
+.contact-row:hover { padding-left: 8px; }
+.cr-left {}
+.cr-platform { font-family: var(--fm); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink4); }
+.cr-value { font-size: 14px; color: var(--ink); margin-top: 2px; }
+.cr-arrow { font-size: 14px; color: var(--ink4); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 1.5rem 2.5rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.foot-name { font-family: var(--fc); font-size: 0.95rem; color: var(--ink2); }
+.foot-right { font-family: var(--fm); font-size: 10px; color: var(--ink4); letter-spacing: 0.06em; }
+footer a { color: var(--ink3); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+/* ─── REVEAL ─── */
+.rev { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+.rev.on { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width: 900px){
+  nav { padding: 0 1.5rem; }
+  .nav-right { gap: 1.5rem; }
+  .intro { grid-template-columns: 1fr; padding: 100px 1.5rem 3rem; }
+  .intro-right { padding-left: 0; margin-top: 2rem; }
+  .proj-a, .proj-b { grid-template-columns: 1fr; }
+  .proj-meta { border-left: none; border-top: 1px solid var(--line); }
+  .proj-c .proj-meta { flex-direction: column; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .exp-period, .exp-role-col { border-right: none; border-bottom: 1px solid var(--line); }
+  #about { grid-template-columns: 1fr; }
+  .about-col { border-right: none; border-bottom: 1px solid var(--line); }
+  #contact { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+  .sec-bar { padding: 1rem 1.5rem; }
+  footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-name">Thanh Nguyen</a>
+  <div class="nav-right">
+    <a href="#projects">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="mailto:thanhnguyen0903.work@gmail.com" class="nav-hire">Hire Me</a>
+  </div>
+</nav>
+
+<!-- INTRO -->
+<div class="intro rev">
+  <div class="intro-left">
+    <div class="intro-tag">Open to Work · Hanoi, Vietnam</div>
+    <h1 class="intro-headline">
+      Data &amp;<br>Business<br><em>Analyst</em>
+    </h1>
+  </div>
+  <div class="intro-right">
+    <p class="intro-bio">
+      <strong>Business Analytics graduate</strong> (Finance major) from La Trobe University, Melbourne. Experienced in transforming raw, complex datasets into clear insights — through SQL queries, Power BI dashboards, and structured business analysis.
+    </p>
+    <div class="intro-meta">
+      <div class="im-block">
+        <div class="im-label">Education</div>
+        <div class="im-value">La Trobe University<br>Distinction WAM</div>
+      </div>
+      <div class="im-block">
+        <div class="im-label">Specialisation</div>
+        <div class="im-value">SQL · Power BI<br>Business Analysis</div>
+      </div>
+      <div class="im-block">
+        <div class="im-label">Available</div>
+        <div class="im-value">Full-time &amp; Remote<br>From Hanoi, VN</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS SECTION HEADER -->
+<div class="sec-bar rev">
+  <div class="sec-bar-left">
+    <span class="sec-bar-num">01</span>
+    <span class="sec-bar-title">Selected Work</span>
+  </div>
+  <span class="sec-bar-count">10 projects</span>
+</div>
+
+<div id="projects">
+
+  <!-- P1: Employee Attrition — visual left -->
+  <div class="proj proj-a">
+    <div class="proj-visual">
+      <div class="proj-visual-inner vis-attrition">
+        <div class="vis-attrition-inner">
+          <div class="chart-title">Attrition by Department</div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-label">Sales</span>
+              <div class="bar-track"><div class="bar-fill" data-val="20.6%" style="width:75%;background:linear-gradient(90deg,#ff6b6b,#ff4444)"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">HR</span>
+              <div class="bar-track"><div class="bar-fill" data-val="19.0%" style="width:69%;background:linear-gradient(90deg,#ffaa44,#ff8800)"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">R&amp;D</span>
+              <div class="bar-track"><div class="bar-fill" data-val="13.8%" style="width:50%;background:linear-gradient(90deg,#44aaff,#2288ff)"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Finance</span>
+              <div class="bar-track"><div class="bar-fill" data-val="11.2%" style="width:40%;background:linear-gradient(90deg,#44ffaa,#00cc77)"></div></div>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Tech</span>
+              <div class="bar-track"><div class="bar-fill" data-val="9.1%" style="width:32%;background:linear-gradient(90deg,#bb88ff,#9955ff)"></div></div>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-box"><div class="kpi-num">16.12<span style="font-size:1rem">%</span></div><div class="kpi-lab">Attrition Rate</div></div>
+            <div class="kpi-box"><div class="kpi-num">1,470</div><div class="kpi-lab">Employees</div></div>
+            <div class="kpi-box"><div class="kpi-num">237</div><div class="kpi-lab">Attrited</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-meta">
+      <div>
+        <div class="proj-index">01</div>
+        <span class="proj-type-tag">Power BI · Personal Project</span>
+        <h2 class="proj-title-big">Employee Demographics &amp; Attrition Dashboard</h2>
+        <p class="proj-desc-text">Defined business problem around lack of visibility into attrition drivers. Designed an end-to-end Power BI report covering demographics, satisfaction, and performance for 1,470 employees. Automated KPI tracking via DAX.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">16.12% baseline attrition rate established via DAX automation</div>
+          <div class="proj-hl">Identified high-risk segments to prioritise retention actions</div>
+          <div class="proj-hl">Repeatable reporting reduced manual analysis overhead</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Power BI</span>
+          <span class="proj-pill">DAX</span>
+          <span class="proj-pill">HR Analytics</span>
+          <span class="proj-pill">Data Modelling</span>
+          <span class="proj-pill">KPI Design</span>
+        </div>
+        <div class="proj-link-row"><a href="https://github.com/thanhnguyen0903work-png/employee-attrition-analytics-powerbi" target="_blank" class="proj-link">GitHub ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P3: Hackathon full-width -->
+  <div class="proj proj-c">
+    <div class="proj-visual" style="min-height:420px">
+      <div class="proj-visual-inner vis-hackathon">
+        <div class="vis-hack-bg"></div>
+        <div class="vis-hack-inner">
+          <div class="hack-big">Foodie</div>
+          <div class="hack-sub">Hackathon · Monash × Uni of Melbourne · Aug 2024</div>
+          <div class="hack-stats">
+            <div class="hack-stat"><div class="hack-stat-n">4+</div><div class="hack-stat-l">Data Sources</div></div>
+            <div class="hack-stat"><div class="hack-stat-n">10K+</div><div class="hack-stat-l">Records</div></div>
+            <div class="hack-stat"><div class="hack-stat-n">Top</div><div class="hack-stat-l">Submission</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-meta no-border" style="flex-direction:row;gap:3rem;align-items:start;padding:2.5rem">
+      <div style="flex:1">
+        <div class="proj-index">03</div>
+        <span class="proj-type-tag">Hackathon · Data Analyst Role</span>
+        <h2 class="proj-title-big">Project Foodie</h2>
+        <p class="proj-desc-text">Analysed and prepared datasets from 4+ sources — Kaggle, Hugging Face, Google API, and web scraping. Translated unstructured user inputs into structured data to support decision logic. Processed and validated 10,000+ records.</p>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:2rem">
+        <div class="proj-highlights">
+          <div class="proj-hl">Multi-source data pipeline: Kaggle, Hugging Face, Google API, scraping</div>
+          <div class="proj-hl">Structured unstructured inputs for downstream decision logic</div>
+          <div class="proj-hl">Validated 10,000+ records for quality and reliability</div>
+        </div>
+        <div>
+          <div class="proj-pills" style="margin-top:1.5rem">
+            <span class="proj-pill">Python</span>
+            <span class="proj-pill">Web Scraping</span>
+            <span class="proj-pill">Google API</span>
+            <span class="proj-pill">Data Cleaning</span>
+            <span class="proj-pill">Hugging Face</span>
+          </div>
+          <div class="proj-link-row">
+            <a href="https://devpost.com/software/project-foodie-78-30" target="_blank" class="proj-link">Devpost ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P4: JAMX — visual left -->
+  <div class="proj proj-a">
+    <div class="proj-visual">
+      <div class="proj-visual-inner vis-jamx">
+        <div class="vis-jamx-inner">
+          <div class="jamx-title">JAMX</div>
+          <div class="sys-diagram">
+            <div class="sys-row">
+              <div class="sys-node active">IoT Sensors</div>
+              <div class="sys-arrow">→</div>
+              <div class="sys-node active">Data Layer</div>
+              <div class="sys-arrow">→</div>
+              <div class="sys-node">Digital Twin</div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:8px 0"><div class="sys-arrow-v"></div></div>
+            <div class="sys-row">
+              <div class="sys-node">Sustainability KPIs</div>
+              <div class="sys-arrow">←</div>
+              <div class="sys-node active">AI Analytics</div>
+              <div class="sys-arrow">←</div>
+              <div class="sys-node">Operational DB</div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:8px 0"><div class="sys-arrow-v"></div></div>
+            <div class="sys-row" style="justify-content:center">
+              <div class="sys-node active" style="border-color:rgba(120,100,255,.8)">Dashboard &amp; Reporting</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-meta">
+      <div>
+        <div class="proj-index">04</div>
+        <span class="proj-type-tag">Business Analysis · Group Project · 2025</span>
+        <h2 class="proj-title-big">JAMX — Digital Twin &amp; Sustainability System</h2>
+        <p class="proj-desc-text">Led requirements gathering and documentation for a tech-enabled operational system integrating IoT and AI. Designed process flows, stakeholder maps, and proposed enhancements to improve operational efficiency.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">End-to-end business &amp; functional requirements documentation</div>
+          <div class="proj-hl">System flow design with AI/IoT integration proposals</div>
+          <div class="proj-hl">Scenario-based solution validation and iterative refinement</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Requirements Gathering</span>
+          <span class="proj-pill">Figma</span>
+          <span class="proj-pill">Process Flow</span>
+          <span class="proj-pill">Stakeholder Mapping</span>
+          <span class="proj-pill">AI / IoT</span>
+        </div>
+        <div class="proj-link-row"><a href="https://drive.google.com/drive/folders/1Ll9ajbzLHPI45m236PerCCMLcTqH_w37" target="_blank" class="proj-link">View Project Docs ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P5: FiinGroup — visual right -->
+  <div class="proj proj-b">
+    <div class="proj-meta" style="border-left:none;border-right:1px solid var(--line)">
+      <div>
+        <div class="proj-index">05</div>
+        <span class="proj-type-tag">Data Analyst Intern · FiinGroup · 2023–24</span>
+        <h2 class="proj-title-big">Financial Portfolio Data Pipeline &amp; Reporting</h2>
+        <p class="proj-desc-text">Extracted, cleaned, and consolidated 50,000+ rows of financial and portfolio data. Designed validation frameworks that reduced data inconsistencies by 95%. Built Power BI and Excel dashboards for weekly management reporting.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">50,000+ rows processed via SQL + Power Query</div>
+          <div class="proj-hl">95% reduction in reporting inconsistencies</div>
+          <div class="proj-hl">30% improvement in data readiness for analysis</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">SQL</span>
+          <span class="proj-pill">Power BI</span>
+          <span class="proj-pill">Excel / Power Query</span>
+          <span class="proj-pill">Data Validation</span>
+          <span class="proj-pill">KPI Reporting</span>
+        </div>
+        <div class="proj-link-row"><a href="#" class="proj-link">View Details ↗</a></div>
+      </div>
+    </div>
+    <div class="proj-visual">
+      <div class="proj-visual-inner vis-fiingroup">
+        <div class="vis-fiin-inner">
+          <div class="fiin-headline">Financial<br>Data</div>
+          <div class="data-table">
+            <div class="dt-header">
+              <span class="dt-col">Ticker</span>
+              <span class="dt-col">Q Revenue</span>
+              <span class="dt-col">ROE</span>
+              <span class="dt-col">Change</span>
+            </div>
+            <div class="dt-row"><span class="dt-cell">VNM</span><span class="dt-cell">14.2B</span><span class="dt-cell">18.4%</span><span class="dt-cell pos">+2.1%</span></div>
+            <div class="dt-row"><span class="dt-cell">TCB</span><span class="dt-cell">8.7B</span><span class="dt-cell">22.1%</span><span class="dt-cell pos">+3.4%</span></div>
+            <div class="dt-row"><span class="dt-cell">VIC</span><span class="dt-cell">32.1B</span><span class="dt-cell">9.2%</span><span class="dt-cell neg">-0.8%</span></div>
+            <div class="dt-row"><span class="dt-cell">HPG</span><span class="dt-cell">21.5B</span><span class="dt-cell">15.6%</span><span class="dt-cell pos">+1.2%</span></div>
+            <div class="dt-row"><span class="dt-cell">MBB</span><span class="dt-cell">11.3B</span><span class="dt-cell">19.8%</span><span class="dt-cell neg">-0.3%</span></div>
+            <div class="dt-row"><span class="dt-cell">VHM</span><span class="dt-cell">18.9B</span><span class="dt-cell">12.4%</span><span class="dt-cell pos">+0.9%</span></div>
+          </div>
+          <div class="data-badge">95% inconsistency reduction · 50K+ rows processed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P6: Prompcorp — visual left -->
+  <div class="proj proj-a">
+    <div class="proj-visual">
+      <div class="proj-visual-inner vis-prompcorp">
+        <div class="vis-promp-inner">
+          <div class="promp-headline">Invoice<br>Workflow</div>
+          <div class="process-flow">
+            <div class="pf-step">
+              <div class="pf-dot hi">01</div>
+              <div class="pf-text"><div class="pf-title">Invoice Received</div><div class="pf-desc">150+ transactions/month ingested across stakeholders</div></div>
+            </div>
+            <div class="pf-step">
+              <div class="pf-dot hi">02</div>
+              <div class="pf-text"><div class="pf-title">Requirements Gathering</div><div class="pf-desc">Sales, purchasing & management alignment sessions</div></div>
+            </div>
+            <div class="pf-step">
+              <div class="pf-dot hi">03</div>
+              <div class="pf-text"><div class="pf-title">Process Mapping</div><div class="pf-desc">Structured flows, validation rules, control gaps identified</div></div>
+            </div>
+            <div class="pf-step">
+              <div class="pf-dot">04</div>
+              <div class="pf-text"><div class="pf-title">UAT &amp; Rollout</div><div class="pf-desc">Scenario simulation, issue tracking, stakeholder adoption</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-meta">
+      <div>
+        <div class="proj-index">06</div>
+        <span class="proj-type-tag">Finance Analyst Intern · Prompcorp · 2025</span>
+        <h2 class="proj-title-big">Invoice Approval Workflow Optimisation</h2>
+        <p class="proj-desc-text">Analysed and redesigned end-to-end invoice approval workflows processing 150+ transactions monthly. Gathered business requirements across departments, identified control gaps, and supported UAT and adoption of updated processes.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">Workflow gaps mapped across sales, purchasing &amp; management</div>
+          <div class="proj-hl">Process flows translated into structured validation rules</div>
+          <div class="proj-hl">Scenario-based UAT reduced post-launch issues significantly</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Workflow Analysis</span>
+          <span class="proj-pill">Process Mapping</span>
+          <span class="proj-pill">Stakeholder Comms</span>
+          <span class="proj-pill">UAT</span>
+          <span class="proj-pill">Requirements Doc</span>
+        </div>
+        <div class="proj-link-row"><a href="#" class="proj-link">View Details ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- P7: Datathon 2026 EDA — full-width -->
+  <div class="proj proj-c">
+    <div class="proj-visual" style="min-height:460px">
+      <div class="proj-visual-inner" style="background:#050d0a;display:flex;align-items:center;justify-content:center;padding:3rem">
+        <div style="width:100%;max-width:680px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem">
+            <div>
+              <div style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(80,220,130,0.4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem">Datathon 2026 · E-Commerce</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;font-style:italic;color:rgba(80,220,130,0.7);line-height:1">Gross<br>Margin</div>
+            </div>
+            <div style="display:flex;gap:1.5rem">
+              <div style="text-align:right"><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(255,120,80,0.8)">14</div><div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,120,80,0.4);text-transform:uppercase">Tables</div></div>
+              <div style="text-align:right"><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(80,180,255,0.8)">4</div><div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(80,180,255,0.4);text-transform:uppercase">Key Findings</div></div>
+            </div>
+          </div>
+          <!-- Mini sparklines -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(80,220,130,0.1);border-radius:3px;padding:1rem">
+              <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(80,220,130,0.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem">Revenue vs Gross Margin</div>
+              <svg viewBox="0 0 200 60" width="100%" height="40">
+                <polyline points="0,45 25,40 50,30 75,35 100,20 125,28 150,15 175,22 200,18" stroke="rgba(80,220,130,0.6)" stroke-width="1.5" fill="none"/>
+                <polyline points="0,55 25,50 50,55 75,45 100,52 125,40 150,48 175,35 200,50" stroke="rgba(255,120,80,0.4)" stroke-width="1" fill="none" stroke-dasharray="3,2"/>
+                <text x="2" y="58" font-size="7" fill="rgba(80,220,130,0.4)" font-family="monospace">Revenue</text>
+                <text x="100" y="58" font-size="7" fill="rgba(255,120,80,0.4)" font-family="monospace">Gross Margin</text>
+              </svg>
+            </div>
+            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(80,180,255,0.1);border-radius:3px;padding:1rem">
+              <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(80,180,255,0.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem">Customer Segment Quality</div>
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;gap:6px"><span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);width:50px">Returning</span><div style="flex:1;height:10px;background:rgba(255,255,255,0.05);border-radius:1px;overflow:hidden"><div style="width:78%;height:100%;background:rgba(80,180,255,0.5)"></div></div><span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(80,180,255,0.5)">78%</span></div>
+                <div style="display:flex;align-items:center;gap:6px"><span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);width:50px">New</span><div style="flex:1;height:10px;background:rgba(255,255,255,0.05);border-radius:1px;overflow:hidden"><div style="width:22%;height:100%;background:rgba(255,180,60,0.4)"></div></div><span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,180,60,0.4)">22%</span></div>
+                <div style="display:flex;align-items:center;gap:6px"><span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);width:50px">High-promo</span><div style="flex:1;height:10px;background:rgba(255,255,255,0.05);border-radius:1px;overflow:hidden"><div style="width:45%;height:100%;background:rgba(255,80,80,0.4)"></div></div><span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,80,80,0.4)">Risk</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:1rem">
+            <div style="flex:1;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:3px;padding:.8rem;font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.25);line-height:1.6">
+              products · customers · orders<br>order_items · promotions · returns<br>payments · shipments · reviews<br>sales · inventory · web_traffic · ...
+            </div>
+            <div style="flex:1;background:rgba(80,220,130,0.04);border:1px solid rgba(80,220,130,0.12);border-radius:3px;padding:.8rem">
+              <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(80,220,130,0.5);text-transform:uppercase;margin-bottom:.4rem">Finding #1</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5">High-revenue months ≠ high-margin months. Promotions erode gross profit silently.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-meta no-border" style="flex-direction:row;gap:3rem;align-items:start;padding:2.5rem">
+      <div style="flex:1">
+        <div class="proj-index">07</div>
+        <span class="proj-type-tag">Python · Datathon 2026 · EDA</span>
+        <h2 class="proj-title-big">E-Commerce Profit Growth Analysis</h2>
+        <p class="proj-desc-text">Exploratory data analysis for Datathon 2026 — focused on gross profit quality rather than revenue volume. Analysed 14 interconnected tables spanning orders, products, customers, promotions, returns, inventory and web traffic.</p>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:2rem">
+        <div class="proj-highlights">
+          <div class="proj-hl">High-revenue periods can produce negative gross margin due to promotions and returns</div>
+          <div class="proj-hl">Returning customers drive most value; high-discount customers reduce margin quality</div>
+          <div class="proj-hl">Traffic growth doesn't always convert — conversion quality matters more than volume</div>
+          <div class="proj-hl">Recommended loyalty programmes decoupled from discounting to protect high-margin cohorts</div>
+        </div>
+        <div>
+          <div class="proj-pills" style="margin-top:1.5rem">
+            <span class="proj-pill">Python</span><span class="proj-pill">pandas</span>
+            <span class="proj-pill">matplotlib</span><span class="proj-pill">seaborn</span>
+            <span class="proj-pill">EDA</span><span class="proj-pill">Gross Margin</span>
+            <span class="proj-pill">Customer Segmentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P8: Inventory Optimization — visual right -->
+  <div class="proj proj-b">
+    <div class="proj-meta" style="border-left:none;border-right:1px solid var(--line)">
+      <div>
+        <div class="proj-index">08</div>
+        <span class="proj-type-tag">Python · Forecasting · Optimisation</span>
+        <h2 class="proj-title-big">Laptop Inventory Optimisation via Google Trends</h2>
+        <p class="proj-desc-text">Built a full analytics pipeline for a retail electronics chain: forecasted laptop demand using Google Trends + Facebook Prophet, then solved an integer linear program with Google OR-Tools to generate a cost-minimising 4-month ordering plan.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">Prophet time-series model with hyperparameter grid search (MAE, RMSE, R²)</div>
+          <div class="proj-hl">Demand model: customer demand = 100 + 20 × Google Trends Index</div>
+          <div class="proj-hl">ILP via OR-Tools minimising inventory + logistics costs ($2,000/order fixed cost)</div>
+          <div class="proj-hl">Optimal ordering plan across 4 months from 2,015 units starting inventory</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Python</span><span class="proj-pill">Prophet</span>
+          <span class="proj-pill">OR-Tools</span><span class="proj-pill">PyTrends</span>
+          <span class="proj-pill">Time Series</span><span class="proj-pill">Linear Programming</span>
+          <span class="proj-pill">Demand Forecasting</span>
+        </div>
+        <div class="proj-link-row"><a href="https://github.com/thanhnguyen0903work-png/inventory-optimization-google-trends" target="_blank" class="proj-link">GitHub ↗</a></div>
+      </div>
+    </div>
+    <div class="proj-visual">
+      <div class="proj-visual-inner" style="background:#08101a;display:flex;align-items:center;justify-content:center;padding:3rem">
+        <div style="width:100%;max-width:420px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;font-style:italic;color:rgba(100,200,255,0.6);margin-bottom:1.5rem;line-height:1.1">Demand<br>Forecast</div>
+          <!-- Forecast chart mockup -->
+          <div style="position:relative;height:140px;margin-bottom:1.5rem">
+            <svg viewBox="0 0 420 140" width="100%" height="100%" style="overflow:visible">
+              <!-- confidence band -->
+              <path d="M0,90 C50,80 100,70 150,60 C200,50 250,45 300,55 C330,60 360,65 420,58 L420,80 C360,88 330,85 300,78 C250,70 200,72 150,82 C100,92 50,100 0,108 Z" fill="rgba(100,200,255,0.08)"/>
+              <!-- actual line (solid) -->
+              <polyline points="0,90 50,82 100,70 150,62 200,68 250,55 300,60" stroke="rgba(100,200,255,0.7)" stroke-width="1.5" fill="none"/>
+              <!-- forecast line (dashed) -->
+              <polyline points="300,60 340,55 380,58 420,52" stroke="rgba(100,200,255,0.4)" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/>
+              <!-- vertical divider -->
+              <line x1="300" y1="20" x2="300" y2="130" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" stroke-dasharray="3,2"/>
+              <text x="305" y="28" font-size="7" fill="rgba(255,255,255,0.2)" font-family="monospace">forecast →</text>
+              <!-- x-axis labels -->
+              <text x="0" y="138" font-size="7" fill="rgba(100,200,255,0.3)" font-family="monospace">2014</text>
+              <text x="190" y="138" font-size="7" fill="rgba(100,200,255,0.3)" font-family="monospace">2019</text>
+              <text x="370" y="138" font-size="7" fill="rgba(100,200,255,0.5)" font-family="monospace">+4m</text>
+            </svg>
+          </div>
+          <!-- Ordering plan -->
+          <div style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(100,200,255,0.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem">Optimal Ordering Plan</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,0.3);width:48px">Month 1</span>
+              <div style="flex:1;height:18px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden;position:relative">
+                <div style="width:65%;height:100%;background:linear-gradient(90deg,rgba(100,200,255,0.3),rgba(100,200,255,0.5))"></div>
+                <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:8px;color:rgba(100,200,255,0.6)">Order ✓</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,0.3);width:48px">Month 2</span>
+              <div style="flex:1;height:18px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden;position:relative">
+                <div style="width:0%;height:100%;background:rgba(100,200,255,0.2)"></div>
+                <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.2)">Skip</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,0.3);width:48px">Month 3</span>
+              <div style="flex:1;height:18px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden;position:relative">
+                <div style="width:85%;height:100%;background:linear-gradient(90deg,rgba(100,200,255,0.3),rgba(100,200,255,0.6))"></div>
+                <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:8px;color:rgba(100,200,255,0.7)">Order ✓</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:9px;color:rgba(255,255,255,0.3);width:48px">Month 4</span>
+              <div style="flex:1;height:18px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden;position:relative">
+                <div style="width:40%;height:100%;background:linear-gradient(90deg,rgba(100,200,255,0.2),rgba(100,200,255,0.4))"></div>
+                <span style="position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:8px;color:rgba(100,200,255,0.5)">Order ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- P10: Employee Attrition Prediction — ML — visual right -->
+  <div class="proj proj-b">
+    <div class="proj-meta" style="border-left:none;border-right:1px solid var(--line)">
+      <div>
+        <div class="proj-index">10</div>
+        <span class="proj-type-tag">Python · Machine Learning · HR Analytics</span>
+        <h2 class="proj-title-big">Employee Attrition Prediction Model</h2>
+        <p class="proj-desc-text">Built a classification model to predict whether employees are at risk of leaving — extending the Power BI dashboard analysis into predictive territory. Combines EDA, feature engineering, and ML modelling to give HR teams an early-warning system.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">Classification pipeline: feature engineering on IBM HR dataset</div>
+          <div class="proj-hl">Models evaluated: Logistic Regression, Decision Tree, Random Forest</div>
+          <div class="proj-hl">Evaluated via Accuracy, Precision, Recall, F1 — actionable retention insights</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Python</span>
+          <span class="proj-pill">scikit-learn</span>
+          <span class="proj-pill">pandas</span>
+          <span class="proj-pill">Classification</span>
+          <span class="proj-pill">Feature Engineering</span>
+          <span class="proj-pill">HR Analytics</span>
+        </div>
+        <div class="proj-link-row">
+          <a href="https://github.com/thanhnguyen0903work-png/employee-attrition-prediction" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="proj-visual">
+      <div class="proj-visual-inner" style="background:#0d0a18;display:flex;align-items:center;justify-content:center;padding:3rem">
+        <div style="width:100%;max-width:420px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;font-style:italic;color:rgba(180,120,255,0.7);margin-bottom:1.8rem;line-height:1.1">Attrition<br>Prediction</div>
+
+          <!-- Confusion matrix mockup -->
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Confusion Matrix</div>
+          <div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;margin-bottom:1.5rem">
+            <div></div>
+            <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(180,120,255,0.4);text-align:center;padding:3px">Pred: Stay</div>
+            <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(180,120,255,0.4);text-align:center;padding:3px">Pred: Leave</div>
+            <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);display:flex;align-items:center;padding-right:6px">Actual: Stay</div>
+            <div style="background:rgba(80,220,130,0.15);border:1px solid rgba(80,220,130,0.25);border-radius:3px;padding:.8rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:rgba(80,220,130,0.8);line-height:1">1,152</div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(80,220,130,0.4);margin-top:2px">TN</div>
+            </div>
+            <div style="background:rgba(255,100,80,0.08);border:1px solid rgba(255,100,80,0.15);border-radius:3px;padding:.8rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:rgba(255,100,80,0.6);line-height:1">63</div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(255,100,80,0.3);margin-top:2px">FP</div>
+            </div>
+            <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);display:flex;align-items:center;padding-right:6px">Actual: Leave</div>
+            <div style="background:rgba(255,180,60,0.08);border:1px solid rgba(255,180,60,0.15);border-radius:3px;padding:.8rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:rgba(255,180,60,0.6);line-height:1">38</div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(255,180,60,0.3);margin-top:2px">FN</div>
+            </div>
+            <div style="background:rgba(80,180,255,0.12);border:1px solid rgba(80,180,255,0.2);border-radius:3px;padding:.8rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:rgba(80,180,255,0.8);line-height:1">217</div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(80,180,255,0.4);margin-top:2px">TP</div>
+            </div>
+          </div>
+
+          <!-- Model comparison -->
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Model Comparison</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);width:88px;flex-shrink:0">Random Forest</span>
+              <div style="flex:1;height:14px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden">
+                <div style="width:92%;height:100%;background:linear-gradient(90deg,rgba(180,120,255,0.3),rgba(180,120,255,0.6))"></div>
+              </div>
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(180,120,255,0.6);width:32px;text-align:right">92%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);width:88px;flex-shrink:0">Decision Tree</span>
+              <div style="flex:1;height:14px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden">
+                <div style="width:84%;height:100%;background:linear-gradient(90deg,rgba(100,180,255,0.2),rgba(100,180,255,0.5))"></div>
+              </div>
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(100,180,255,0.5);width:32px;text-align:right">84%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.3);width:88px;flex-shrink:0">Logistic Reg.</span>
+              <div style="flex:1;height:14px;background:rgba(255,255,255,0.04);border-radius:2px;overflow:hidden">
+                <div style="width:80%;height:100%;background:linear-gradient(90deg,rgba(255,180,80,0.2),rgba(255,180,80,0.4))"></div>
+              </div>
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,180,80,0.5);width:32px;text-align:right">80%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- P11: Fashion MNIST Classification — TensorFlow — visual left -->
+  <div class="proj proj-a">
+    <div class="proj-visual">
+      <div class="proj-visual-inner" style="background:#0a0a14;display:flex;align-items:center;justify-content:center;padding:2.5rem">
+        <div style="width:100%;max-width:420px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;font-style:italic;color:rgba(255,100,160,0.7);margin-bottom:1.5rem;line-height:1.1">Fashion<br>MNIST</div>
+
+          <!-- 5x5 clothing grid -->
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:1.5rem">
+            <!-- Row of clothing icons as colored blocks with labels -->
+            <div style="aspect-ratio:1;background:rgba(255,100,160,0.15);border:1px solid rgba(255,100,160,0.2);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👕</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(255,100,160,0.5)">T-Shirt</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(180,120,255,0.12);border:1px solid rgba(180,120,255,0.18);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👖</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(180,120,255,0.5)">Trouser</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(100,200,255,0.12);border:1px solid rgba(100,200,255,0.18);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">🧥</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(100,200,255,0.5)">Pullover</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(255,200,60,0.1);border:1px solid rgba(255,200,60,0.16);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👗</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(255,200,60,0.5)">Dress</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(80,220,130,0.1);border:1px solid rgba(80,220,130,0.16);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">🧣</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(80,220,130,0.5)">Coat</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(255,140,80,0.1);border:1px solid rgba(255,140,80,0.16);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👡</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(255,140,80,0.5)">Sandal</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(255,100,160,0.12);border:1px solid rgba(255,100,160,0.2);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👚</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(255,100,160,0.5)">Shirt</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(180,120,255,0.1);border:1px solid rgba(180,120,255,0.16);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👟</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(180,120,255,0.5)">Sneaker</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(100,200,255,0.1);border:1px solid rgba(100,200,255,0.16);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👜</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(100,200,255,0.5)">Bag</span>
+            </div>
+            <div style="aspect-ratio:1;background:rgba(255,200,60,0.1);border:1px solid rgba(255,200,60,0.16);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+              <span style="font-size:14px">👢</span><span style="font-family:'DM Mono',monospace;font-size:6px;color:rgba(255,200,60,0.5)">Boot</span>
+            </div>
+          </div>
+
+          <!-- Training accuracy chart -->
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Training Accuracy</div>
+          <svg viewBox="0 0 420 55" width="100%" height="40">
+            <polyline points="0,50 40,42 80,32 120,24 160,18 200,14 240,11 280,9 320,7 360,6 420,5" stroke="rgba(255,100,160,0.7)" stroke-width="1.5" fill="none"/>
+            <polyline points="0,50 40,44 80,37 120,30 160,26 200,22 240,19 280,17 320,15 360,14 420,13" stroke="rgba(180,120,255,0.4)" stroke-width="1" fill="none" stroke-dasharray="4,2"/>
+            <text x="2" y="53" font-size="7" fill="rgba(255,100,160,0.4)" font-family="monospace">Train</text>
+            <text x="50" y="53" font-size="7" fill="rgba(180,120,255,0.4)" font-family="monospace">Val</text>
+            <text x="360" y="10" font-size="7" fill="rgba(255,100,160,0.6)" font-family="monospace">~92%</text>
+          </svg>
+
+          <!-- Stats row -->
+          <div style="display:flex;gap:8px;margin-top:1rem">
+            <div style="flex:1;background:rgba(255,100,160,0.06);border:1px solid rgba(255,100,160,0.12);border-radius:3px;padding:.6rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:rgba(255,100,160,0.8);line-height:1">60K</div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(255,100,160,0.35);margin-top:2px;text-transform:uppercase">Train Imgs</div>
+            </div>
+            <div style="flex:1;background:rgba(180,120,255,0.06);border:1px solid rgba(180,120,255,0.12);border-radius:3px;padding:.6rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:rgba(180,120,255,0.8);line-height:1">10</div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(180,120,255,0.35);margin-top:2px;text-transform:uppercase">Classes</div>
+            </div>
+            <div style="flex:1;background:rgba(100,220,150,0.06);border:1px solid rgba(100,220,150,0.12);border-radius:3px;padding:.6rem;text-align:center">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:rgba(100,220,150,0.8);line-height:1">~92<span style="font-size:.9rem">%</span></div>
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(100,220,150,0.35);margin-top:2px;text-transform:uppercase">Accuracy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-meta">
+      <div>
+        <div class="proj-index">11</div>
+        <span class="proj-type-tag">Python · Deep Learning · Computer Vision</span>
+        <h2 class="proj-title-big">Fashion MNIST Classification with TensorFlow</h2>
+        <p class="proj-desc-text">Built a deep learning image classification model using TensorFlow/Keras to classify 10 categories of clothing items from the Fashion MNIST dataset — 60,000 training images at 28×28 pixels. Designed, trained, and evaluated a neural network architecture optimised for accuracy.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">10-class classification: T-shirt, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag, Ankle Boot</div>
+          <div class="proj-hl">CNN architecture with TensorFlow/Keras — training & validation accuracy curves</div>
+          <div class="proj-hl">Model evaluation via confusion matrix, precision, recall per class</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Python</span>
+          <span class="proj-pill">TensorFlow</span>
+          <span class="proj-pill">Keras</span>
+          <span class="proj-pill">CNN</span>
+          <span class="proj-pill">Computer Vision</span>
+          <span class="proj-pill">Deep Learning</span>
+          <span class="proj-pill">Image Classification</span>
+        </div>
+        <div class="proj-link-row">
+          <a href="https://github.com/thanhnguyen0903work-png/Fashion-MNIST-Classification-TensorFlow" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- P12: Fraud Detection — visual right -->
+  <div class="proj proj-b">
+    <div class="proj-meta" style="border-left:none;border-right:1px solid var(--line)">
+      <div>
+        <div class="proj-index">12</div>
+        <span class="proj-type-tag">Python · Machine Learning · FinTech</span>
+        <h2 class="proj-title-big">Fraud Detection Model</h2>
+        <p class="proj-desc-text">Built a classification pipeline to detect fraudulent financial transactions — one of the most imbalanced and high-stakes problems in data science. Applied techniques to handle class imbalance, engineered features from transaction patterns, and optimised for precision-recall trade-off.</p>
+        <div class="proj-highlights">
+          <div class="proj-hl">Handled severe class imbalance via SMOTE / under-sampling strategies</div>
+          <div class="proj-hl">Models benchmarked: Logistic Regression, Random Forest, XGBoost</div>
+          <div class="proj-hl">Optimised for Recall & AUC-ROC — minimising missed fraud over false alarms</div>
+        </div>
+      </div>
+      <div>
+        <div class="proj-pills">
+          <span class="proj-pill">Python</span>
+          <span class="proj-pill">scikit-learn</span>
+          <span class="proj-pill">XGBoost</span>
+          <span class="proj-pill">SMOTE</span>
+          <span class="proj-pill">Imbalanced Data</span>
+          <span class="proj-pill">AUC-ROC</span>
+          <span class="proj-pill">FinTech</span>
+        </div>
+        <div class="proj-link-row">
+          <a href="https://github.com/thanhnguyen0903work-png/Fraud_dectection_project" target="_blank" class="proj-link">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="proj-visual">
+      <div class="proj-visual-inner" style="background:#080e14;display:flex;align-items:center;justify-content:center;padding:3rem">
+        <div style="width:100%;max-width:420px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;font-style:italic;color:rgba(255,80,80,0.65);margin-bottom:1.5rem;line-height:1.1">Fraud<br>Detection</div>
+
+          <!-- Class imbalance viz -->
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Class Distribution</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:60px;margin-bottom:1.2rem">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1">
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(80,200,120,0.6)">99.8%</span>
+              <div style="width:100%;background:rgba(80,200,120,0.4);border-radius:2px 2px 0 0" style="height:50px"></div>
+              <div style="width:100%;height:48px;background:linear-gradient(to top,rgba(80,200,120,0.5),rgba(80,200,120,0.2));border-radius:2px 2px 0 0"></div>
+              <span style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(80,200,120,0.4)">Legit</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:3px;width:28px">
+              <span style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,80,80,0.7)">0.2%</span>
+              <div style="width:100%;height:5px;background:linear-gradient(to top,rgba(255,80,80,0.7),rgba(255,80,80,0.4));border-radius:2px 2px 0 0"></div>
+              <span style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(255,80,80,0.5)">Fraud</span>
+            </div>
+          </div>
+
+          <!-- ROC curve mockup -->
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:rgba(255,255,255,0.2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">ROC Curve — AUC</div>
+          <svg viewBox="0 0 200 130" width="100%" style="display:block">
+            <line x1="0" y1="130" x2="200" y2="0" stroke="rgba(255,255,255,0.06)" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <path d="M0,130 C20,100 40,50 70,30 C100,12 140,8 200,0" stroke="rgba(255,80,80,0.7)" stroke-width="1.5" fill="none"/>
+            <path d="M0,130 C20,100 40,50 70,30 C100,12 140,8 200,0 L200,130 Z" fill="rgba(255,80,80,0.06)"/>
+            <text x="80" y="80" font-size="9" fill="rgba(255,80,80,0.5)" font-family="monospace">AUC ≈ 0.97</text>
+            <text x="0" y="128" font-size="7" fill="rgba(255,255,255,0.15)" font-family="monospace">FPR</text>
+            <text x="2" y="12" font-size="7" fill="rgba(255,255,255,0.15)" font-family="monospace" transform="rotate(-90,8,70)">TPR</text>
+          </svg>
+
+          <!-- Alert row -->
+          <div style="margin-top:1rem;display:flex;gap:8px">
+            <div style="flex:1;background:rgba(255,80,80,0.05);border:1px solid rgba(255,80,80,0.15);border-radius:3px;padding:.6rem;display:flex;align-items:center;gap:8px">
+              <span style="font-size:14px">🚨</span>
+              <div>
+                <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(255,80,80,0.4);text-transform:uppercase">Flagged</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:rgba(255,80,80,0.7);line-height:1">TXN #4829</div>
+              </div>
+            </div>
+            <div style="flex:1;background:rgba(80,200,120,0.05);border:1px solid rgba(80,200,120,0.15);border-radius:3px;padding:.6rem;display:flex;align-items:center;gap:8px">
+              <span style="font-size:14px">✅</span>
+              <div>
+                <div style="font-family:'DM Mono',monospace;font-size:7px;color:rgba(80,200,120,0.4);text-transform:uppercase">Cleared</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;color:rgba(80,200,120,0.7);line-height:1">TXN #4830</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /projects -->
+
+<!-- EXPERIENCE -->
+<div class="sec-bar rev">
+  <div class="sec-bar-left">
+    <span class="sec-bar-num">02</span>
+    <span class="sec-bar-title">Experience</span>
+  </div>
+</div>
+
+<div id="experience">
+  <div class="exp-grid">
+    <div class="exp-period">Jul 2025 — Nov 2025</div>
+    <div class="exp-role-col">
+      <div class="exp-role">Finance Analyst Intern</div>
+      <div class="exp-company">Prompcorp</div>
+      <div class="exp-loc">Melbourne, Australia</div>
+    </div>
+    <div class="exp-bullets-col">
+      <div class="exp-bullet">Analysed invoice approval workflows (150+ transactions/month) to identify process inefficiencies and control gaps</div>
+      <div class="exp-bullet">Collaborated with cross-functional stakeholders to gather requirements and align on workflow logic</div>
+      <div class="exp-bullet">Translated requirements into structured process flows and validation rules</div>
+      <div class="exp-bullet">Supported UAT by simulating business scenarios and tracking issue resolution</div>
+      <div class="exp-tags">
+        <span class="exp-tag">Business Analysis</span><span class="exp-tag">Process Mapping</span>
+        <span class="exp-tag">UAT</span><span class="exp-tag">Stakeholder Management</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-period">Nov 2023 — Feb 2024</div>
+    <div class="exp-role-col">
+      <div class="exp-role">Data Analyst Intern</div>
+      <div class="exp-company">FiinGroup Corporation</div>
+      <div class="exp-loc">Hanoi, Vietnam</div>
+    </div>
+    <div class="exp-bullets-col">
+      <div class="exp-bullet">Extracted, cleaned, and consolidated 50,000+ rows of financial data via SQL and Excel Power Query — 30% improvement in data readiness</div>
+      <div class="exp-bullet">Designed data validation checks that reduced reporting inconsistencies by 95%</div>
+      <div class="exp-bullet">Built Power BI and Excel dashboards for KPI monitoring: revenue trends, portfolio movements</div>
+      <div class="exp-bullet">Prepared weekly reconciled management reports for internal stakeholders</div>
+      <div class="exp-tags">
+        <span class="exp-tag">SQL</span><span class="exp-tag">Power BI</span>
+        <span class="exp-tag">Power Query</span><span class="exp-tag">Data Validation</span><span class="exp-tag">KPI Reporting</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-period">Jul 2023 — Sep 2023</div>
+    <div class="exp-role-col">
+      <div class="exp-role">Event Coordinator</div>
+      <div class="exp-company">MOVSA — Melbourne Overseas Vietnamese Students Association</div>
+      <div class="exp-loc">Melbourne, Australia</div>
+    </div>
+    <div class="exp-bullets-col">
+      <div class="exp-bullet">Supported community events with 200+ attendees, assisting in logistics and stakeholder engagement</div>
+      <div class="exp-tags">
+        <span class="exp-tag">Stakeholder Engagement</span><span class="exp-tag">Event Logistics</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT / SKILLS -->
+<div class="sec-bar rev">
+  <div class="sec-bar-left">
+    <span class="sec-bar-num">03</span>
+    <span class="sec-bar-title">About &amp; Skills</span>
+  </div>
+</div>
+
+<div id="about">
+  <div class="about-col">
+    <div class="about-col-label">Profile</div>
+    <div class="about-body">
+      <p>Business Analytics graduate (Finance major) with strong capabilities in business requirement analysis, process optimisation, and data-driven decision support.</p>
+      <p>Experienced in working with cross-functional teams to gather and translate business needs into structured requirements, workflows, and system improvements.</p>
+      <p style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--line)">
+        Strong interest in product development, system integration, and data-driven optimisation within tech and gaming environments.
+      </p>
+    </div>
+    <div class="edu-entry" style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)">
+      <div class="about-col-label" style="margin-bottom:1rem">Education</div>
+      <div class="edu-school">La Trobe University</div>
+      <div class="edu-deg">Bachelor of Business Analytics — Finance Major</div>
+      <div class="edu-info">Feb 2023 – Dec 2025 · Melbourne, AU · WAM: Distinction</div>
+      <div style="margin-top:0.8rem;font-size:12px;color:var(--ink3);line-height:1.7">Financial Statement Analysis · SQL &amp; Python · Excel Data Analysis · Customer Analytics (churn &amp; retention)</div>
+    </div>
+  </div>
+  <div class="about-col">
+    <div class="about-col-label">Technical Skills</div>
+    <div class="skill-group">
+      <div class="skill-group-name">Data &amp; BI</div>
+      <div class="skill-list">SQL · Power BI · Excel · Power Query<br>DAX · Data Modelling · Python (basic)</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Business Analysis</div>
+      <div class="skill-list">Requirements Gathering<br>Process Mapping · User Story Writing<br>UAT Support · Issue Tracking<br>Stakeholder Communication</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Product &amp; System</div>
+      <div class="skill-list">Figma (Wireframe / Flow Design)<br>System Thinking<br>API Understanding (basic)<br>User Flow / System Flow Design</div>
+    </div>
+  </div>
+  <div class="about-col">
+    <div class="about-col-label">Soft Skills &amp; Languages</div>
+    <div class="skill-group">
+      <div class="skill-group-name">Soft Skills</div>
+      <div class="skill-list">Analytical Thinking<br>Cross-functional Collaboration<br>Adaptability<br>Clear Communication</div>
+    </div>
+    <div class="skill-group" style="margin-top:1.5rem">
+      <div class="skill-group-name">Languages</div>
+      <div class="skill-list">English — Professional Proficiency<br>Vietnamese — Native</div>
+    </div>
+    <div class="skill-group" style="margin-top:1.5rem">
+      <div class="skill-group-name">Currently Targeting</div>
+      <div class="skill-list" style="color:var(--ink)">Data Analyst<br>Business Analyst<br>Tech &amp; Gaming environments<br>Full-time · Remote-friendly</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec-bar rev">
+  <div class="sec-bar-left">
+    <span class="sec-bar-num">04</span>
+    <span class="sec-bar-title">Get in Touch</span>
+  </div>
+</div>
+
+<div id="contact">
+  <div class="contact-left">
+    <h2 class="contact-headline">Let's<br>work<br><em>together.</em></h2>
+    <p class="contact-note">Open to Data Analyst and Business Analyst opportunities — full-time, part-time, or project-based. Based in Hanoi, Vietnam. Available for remote roles globally.</p>
+  </div>
+  <div class="contact-right">
+    <a href="mailto:thanhnguyen0903.work@gmail.com" class="contact-row">
+      <div class="cr-left"><div class="cr-platform">Email</div><div class="cr-value">thanhnguyen0903.work@gmail.com</div></div>
+      <span class="cr-arrow">↗</span>
+    </a>
+    <a href="tel:+840989339393" class="contact-row">
+      <div class="cr-left"><div class="cr-platform">Phone</div><div class="cr-value">+84 989 339 393</div></div>
+      <span class="cr-arrow">↗</span>
+    </a>
+    <a href="https://github.com/thanhnguyen0903" target="_blank" class="contact-row">
+      <div class="cr-left"><div class="cr-platform">GitHub</div><div class="cr-value">github.com/thanhnguyen0903</div></div>
+      <span class="cr-arrow">↗</span>
+    </a>
+    <a href="https://devpost.com/software/project-foodie-78-30" target="_blank" class="contact-row">
+      <div class="cr-left"><div class="cr-platform">Devpost</div><div class="cr-value">Project Foodie — Monash × UniMelb</div></div>
+      <span class="cr-arrow">↗</span>
+    </a>
+    <div class="contact-row" style="cursor:default">
+      <div class="cr-left"><div class="cr-platform">Location</div><div class="cr-value">Hanoi, Vietnam · Open to Remote</div></div>
+      <span class="cr-arrow" style="opacity:0.3">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="rev">
+  <span class="foot-name">Thanh Nguyen — Data &amp; Business Analyst</span>
+  <span class="foot-right">
+    <a href="mailto:thanhnguyen0903.work@gmail.com">Email</a> &nbsp;·&nbsp;
+    <a href="https://github.com/thanhnguyen0903" target="_blank">GitHub</a> &nbsp;·&nbsp;
+    © 2025
+  </span>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('line', window.scrollY > 20));
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+
+  document.querySelectorAll('.proj, .exp-grid, #about, #contact, .rev').forEach(el => obs.observe(el));
+
+  // Stagger project delays
+  document.querySelectorAll('.proj').forEach((el, i) => {
+    el.style.transitionDelay = '0s';
+  });
+</script>
+</body>
+</html>
